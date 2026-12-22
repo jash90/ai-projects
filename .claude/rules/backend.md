@@ -33,7 +33,8 @@ import { aiService } from '@/services/aiService';
 
 Socket.io with room-based project collaboration. Always scope events to project rooms — never broadcast globally.
 
-## Rules kept from trimmed sections
+## Additional rules
 
 - Never register `notFoundHandler` or `app.use('*', ...)` before NestJS bootstrap.
+- Always pass `bodyParser: false` to `NestFactory.create()` when Express already has body parsers.
 - Always use migrations (`bun run db:migrate`), never modify schema manually.

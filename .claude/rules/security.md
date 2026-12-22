@@ -1,6 +1,6 @@
 ---
 description: "Security patterns — auth, JWT, CORS, rate limiting, input validation"
-paths: ["backend/src/auth/**/*", "backend/src/middleware/**/*", "backend/src/**/*guard*", "backend/src/**/*intercept*"]
+paths: ["backend/src/**/*"]
 ---
 
 # Security
