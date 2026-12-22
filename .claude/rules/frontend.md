@@ -1,6 +1,6 @@
 ---
 description: "Frontend patterns — API client, Zustand state management, auth tokens, component conventions"
-globs: ["frontend/**/*"]
+paths: ["frontend/**/*"]
 ---
 
 # Frontend
@@ -13,19 +13,6 @@ All backend calls go through typed modules in `frontend/src/lib/api.ts`:
 
 - Never call `fetch` or `axios` directly — always use the typed API modules.
 - Add new endpoints to the appropriate module in `api.ts`.
-
-## State Management (Zustand)
-
-Stores in `frontend/src/stores/`:
-
-| Store | Persisted |
-|-------|-----------|
-| `authStore.ts` — authentication & tokens | Yes (localStorage) |
-| `projectStore.ts` — project management | No |
-| `agentStore.ts` — AI agents | No |
-| `conversationStore.ts` — conversations | No |
-| `fileStore.ts` — file management | No |
-| `uiStore.ts` — theme/UI | Yes (localStorage) |
 
 ## Auth Tokens
 

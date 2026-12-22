@@ -1,6 +1,6 @@
 ---
 description: "WebSocket/Socket.io conventions — rooms, events, real-time patterns"
-globs: ["backend/src/websocket/**/*", "backend/src/**/*socket*", "frontend/src/**/*socket*", "frontend/src/hooks/useSocket*"]
+paths: ["backend/src/websocket/**/*", "backend/src/**/*socket*", "frontend/src/**/*socket*", "frontend/src/hooks/useSocket*"]
 ---
 
 # WebSocket
