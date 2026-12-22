@@ -1,16 +1,9 @@
 ---
 description: "Backend patterns — Express+NestJS bridge, path aliases, AI service, Socket.io, database"
-globs: ["backend/**/*"]
+paths: ["backend/**/*"]
 ---
 
 # Backend
-
-## Express + NestJS Bridge
-
-- Entry point: `backend/src/index.ts` (Express bootstraps NestJS).
-- NestJS standalone: `backend/src/nest/main.ts`.
-- Bridge: `backend/src/nest/bridge.ts`.
-- Config: `backend/src/nest/config/*.config.ts` (use `registerAs` namespaces).
 
 ### CRITICAL: NestJS + tsx/esbuild
 
@@ -19,13 +12,6 @@ Never use `tsx` (esbuild-based) to run NestJS. It does NOT support `emitDecorato
 - Always use `ts-node --transpile-only` (or `bun` for non-NestJS scripts).
 - Always add `import 'reflect-metadata'` at the top of entry files.
 - Check `backend/nodemon.json` `exec` field when debugging startup issues.
-
-### CRITICAL: Middleware Ordering
-
-Express middleware registered BEFORE `bootstrapNestApp()` intercepts requests before NestJS routes.
-
-- Never register `notFoundHandler` or `app.use('*', ...)` before NestJS bootstrap.
-- Always pass `bodyParser: false` to `NestFactory.create()` when Express already has body parsers.
 
 ## Path Aliases
 
@@ -47,9 +33,7 @@ import { aiService } from '@/services/aiService';
 
 Socket.io with room-based project collaboration. Always scope events to project rooms — never broadcast globally.
 
-## Database Tables
+## Rules kept from trimmed sections
 
-`users`, `projects`, `agents`, `conversations` (JSONB messages), `files`, `project_files`, `token_usage`.
-
+- Never register `notFoundHandler` or `app.use('*', ...)` before NestJS bootstrap.
 - Always use migrations (`bun run db:migrate`), never modify schema manually.
-- Always validate input at the API boundary before database operations.

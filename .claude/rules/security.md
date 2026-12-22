@@ -1,16 +1,9 @@
 ---
 description: "Security patterns — auth, JWT, CORS, rate limiting, input validation"
-globs: ["backend/src/auth/**/*", "backend/src/middleware/**/*", "backend/src/**/*guard*", "backend/src/**/*intercept*"]
+paths: ["backend/src/auth/**/*", "backend/src/middleware/**/*", "backend/src/**/*guard*", "backend/src/**/*intercept*"]
 ---
 
 # Security
-
-## Authentication
-
-- JWT-based auth with `passport-jwt` strategy.
-- Tokens: HS256, stored in Zustand persisted state (`auth-storage.state.tokens.access_token`).
-- Legacy tokens at `localStorage.accessToken` (RS256) — ignore, clear on logout.
-- Always clear both token locations on logout.
 
 ## API Protection
 
@@ -28,9 +21,3 @@ globs: ["backend/src/auth/**/*", "backend/src/middleware/**/*", "backend/src/**/
 
 - Configure via `CORS_ORIGIN` env var.
 - Never use `*` in production.
-
-## Token Limits
-
-- Global and monthly token limits per user, admin-configurable via `/api/admin/limits`.
-- Client-side pre-validation in `usageApi.getCurrentUsage()`.
-- Always check limits before making AI API calls.

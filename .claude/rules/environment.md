@@ -1,6 +1,6 @@
 ---
 description: "Environment variables and secrets management"
-globs: ["**/.env*", "**/env.example", "**/docker-compose*"]
+paths: ["**/.env*", "**/env.example", "**/docker-compose*"]
 ---
 
 # Environment

@@ -1,6 +1,6 @@
 ---
 description: "HTTP error codes and error response conventions"
-globs: ["backend/**/*.ts", "frontend/**/*.ts"]
+paths: ["backend/**/*.ts", "frontend/**/*.ts"]
 ---
 
 # Error Handling
