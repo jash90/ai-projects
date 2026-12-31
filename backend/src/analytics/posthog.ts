@@ -1,3 +1,4 @@
+import { mirrorEvent } from '../kateTelemetry';
 /**
  * PostHog Server-side Analytics
  * Tracks product events and user behavior on the backend
@@ -72,6 +73,7 @@ export function trackEvent(
       event: eventName,
       properties,
     });
+    mirrorEvent({ event: eventName, properties });
   } catch (e) {
     logger.debug('PostHog trackEvent failed', e);
   }

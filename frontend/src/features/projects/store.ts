@@ -53,7 +53,7 @@ export const useProjects = create<ProjectState>((set) => ({
           isLoading: false
         })
         if (project) {
-          try { events.projectViewed(project.id, project.name) } catch {}
+          try { events.projectViewed({ projectId: project.id }) } catch {}
         }
       } else {
         set({ error: response.error || 'Failed to fetch project', isLoading: false })

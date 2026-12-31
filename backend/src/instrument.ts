@@ -1,3 +1,4 @@
+import { mirrorError } from './kateTelemetry';
 /**
  * Sentry Instrumentation - MUST be imported before any other modules.
  *
@@ -72,7 +73,7 @@ if (dsn && process.env.NODE_ENV !== 'test') {
         }
       }
 
-      return event;
+      return mirrorError(event);
     },
   });
 }

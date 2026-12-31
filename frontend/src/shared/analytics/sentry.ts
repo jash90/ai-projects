@@ -1,3 +1,4 @@
+import { mirrorError } from './kateTelemetry';
 /**
  * Sentry Frontend Integration
  * Error tracking and performance monitoring
@@ -70,7 +71,7 @@ export function initializeSentry(): void {
         }
       }
 
-      return event;
+      return mirrorError(event);
     },
   });
 }
