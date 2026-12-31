@@ -159,7 +159,7 @@ async function runTestMigrations(): Promise<void> {
 }
 
 // Create base tables (copied from connection.ts)
-async function createBaseTables(client: any): Promise<void> {
+export async function createBaseTables(client: any): Promise<void> {
   // Create users table
   await client.query(`
     CREATE TABLE IF NOT EXISTS users (

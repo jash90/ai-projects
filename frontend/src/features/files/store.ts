@@ -125,7 +125,7 @@ export const useFiles = create<FileState>((set, get) => ({
           },
           currentFile: newFile
         }))
-        try { events.fileCreated(projectId, newFile.name) } catch {}
+        try { events.fileCreated({ projectId }) } catch {}
         return newFile
       } else {
         const error = response.error || 'Failed to create file'
@@ -254,7 +254,7 @@ export const useFiles = create<FileState>((set, get) => ({
           }
 
           if (deletedFromProject) {
-            try { events.fileDeleted(deletedFromProject, fileId) } catch {}
+            try { events.fileDeleted({ projectId: deletedFromProject }) } catch {}
           }
 
           return {

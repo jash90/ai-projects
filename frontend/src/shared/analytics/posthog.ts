@@ -1,3 +1,4 @@
+import { mirrorEvent } from './kateTelemetry';
 /**
  * PostHog Frontend Analytics
  * Product event tracking with GDPR consent
@@ -14,7 +15,7 @@ let _posthog: PostHog | null = null;
 export async function initPostHog(apiKey: string, options: Record<string, unknown>): Promise<void> {
   if (!apiKey) return;
   const { default: posthog } = await import('posthog-js');
-  posthog.init(apiKey, options as any);
+  posthog.init(apiKey, { before_send: mirrorEvent, ...options });
   _posthog = posthog;
 }
 
@@ -124,6 +125,7 @@ export const events = {
     try { trackEvent('file_deleted', props); } catch {}
   },
 
+  languageChanged(language: string): void { trackEvent('language_changed', { language }); },
   themeChanged(theme: string): void { try { trackEvent('theme_changed', { theme }); } catch {} },
 
   loginCompleted(props?: { provider?: string }): void {

@@ -43,8 +43,8 @@ export function FileEditor({ file, className }: FileEditorProps) {
   const editorRef = useRef<any>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const isMountedRef = useRef<boolean>(true)
-  const checkIntervalRef = useRef<NodeJS.Timeout | null>(null)
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const checkIntervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const lastSavedContentRef = useRef('')
 
   // Track mounted state

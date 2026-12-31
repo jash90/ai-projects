@@ -160,7 +160,7 @@ export function ProjectFileUpload({
       // Call success callback
       if (onUploadComplete && response.success) {
         onUploadComplete(response.data?.file)
-        try { events.fileUploaded(projectId, getFileExtension(file.name) || 'text', file.size) } catch {}
+        try { events.fileUploaded({ projectId, fileType: getFileExtension(file.name) || 'text' }) } catch {}
       }
 
       // Remove from list after 2 seconds

@@ -44,7 +44,7 @@ function NewProjectDialog({ open, onClose, onSuccess }: NewProjectDialogProps) {
         // Invalidate projects queries to refresh the list
         queryClient.invalidateQueries({ queryKey: ['projects'] })
 
-        try { events.projectCreated(response.data.project.id, response.data.project.name) } catch {}
+        try { events.projectCreated({ projectId: response.data.project.id }) } catch {}
 
         // Reset form
         resetForm()
