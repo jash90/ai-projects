@@ -26,11 +26,11 @@ for (const path of ['../backend/src/kateTelemetry.ts', '../frontend/src/shared/a
     if (mirrorEvent) {
       for (const event of ['$snapshot', '$identify', '$set', '$exception']) mirrorEvent({ event });
       assert.equal(sent.length, 1);
-      const capture = { event: 'opened', properties: { count: 2, email: 'private', $session_id: 'private' } };
+      const capture = { event: 'opened', properties: { model: 'gpt-4.1', durationMs: 2, email: 'private', $session_id: 'private' } };
       assert.equal(mirrorEvent(capture), capture);
       assert.equal(sent.length, 2);
       assert.match(sent[1].url, /\/event$/);
-      assert.deepEqual(sent[1].body.properties, { count: 2 });
+      assert.deepEqual(sent[1].body.properties, { model: 'gpt-4.1', durationMs: 2 });
     }
     assert.ok(!JSON.stringify(sent).includes('private'));
   });

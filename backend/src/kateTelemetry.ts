@@ -49,7 +49,7 @@ export function mirrorError<T>(original: T): T {
     const frames = error?.stacktrace?.frames?.slice(-25).map(({ filename, function: fn, lineno, colno }) => {
       const file = filename?.split(/[?#]/)[0]?.split(/[/\\]/).pop();
       return {
-        filename: file && /^[\w.-]+\.(?:[cm]?[jt]sx?|bundle)$/.test(file) ? file : 'app',
+        filename: file && /^[\w.-]+\.(?:[cm]?[jt]sx?|(?:js)?bundle)$/.test(file) ? file : 'app',
         function: fn && /^[\w.$ -]{1,90}$/.test(fn) ? fn : 'unknown',
         lineno, colno,
       };
@@ -57,7 +57,7 @@ export function mirrorError<T>(original: T): T {
     const origin = frames?.[frames.length - 1];
     send('error', {
       type: safeType,
-      message: origin ? safeType + ' in ' + origin.filename + ' at line ' + (origin.lineno ?? '?') : safeType,
+      message: origin ? safeType + ' in ' + origin.filename + ' at line ' + (origin.lineno ?? '?') + ':' + (origin.colno ?? origin.function) : safeType,
       release: report.release,
       environment: report.environment,
       level: report.level,
@@ -86,28 +86,33 @@ export function mirrorEvent<T>(original: T): T {
       return original;
     const properties: Record<string, unknown> = {};
     for (const key of [
-      'method',
-      'environment',
-      'platform',
+      'durationMs',
+      'value',
+      'rating',
+      'delta',
+      'navigationType',
+      'theme',
+      'model',
+      'provider',
+      'responseTimeMs',
+      'tokensUsed',
+      'promptTokens',
+      'completionTokens',
+      'fileType',
+      'fileSize',
+      'limitType',
       'language',
-      'plan',
       'status',
       'success',
-      'count',
-      'http_status',
-      'duration_ms',
-      'first_launch',
-      'is_edit',
-      'step',
-      'provider',
-      'role',
-      'variant',
+      'method',
+      'platform',
+      'environment',
     ]) {
       const value = capture.properties?.[key];
       if (
         typeof value === 'boolean' ||
         typeof value === 'number' ||
-        (typeof value === 'string' && /^[a-zA-Z_-]{1,32}$/.test(value))
+        (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,64}$/.test(value))
       )
         properties[key] = value;
     }

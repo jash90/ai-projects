@@ -65,8 +65,12 @@ jobs:
 
       - name: Run database migrations
         working-directory: ./backend
-        run: bun run db:migrate
+        # The checked-in migration history starts at 009.
+        run: |
+          bun -e 'import { createBaseTables, testPool } from "./src/database/testDatabase"; await createBaseTables(testPool); await testPool.end()'
+          bun run db:migrate
         env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/claude_projects_test
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/claude_projects_test
           NODE_ENV: test
 
@@ -76,6 +80,7 @@ jobs:
         continue-on-error: true
         env:
           NODE_ENV: test
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/claude_projects_test
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/claude_projects_test
           REDIS_URL: redis://localhost:6379
           JWT_SECRET: test-secret-key
@@ -169,7 +174,8 @@ jobs:
       - name: Build and push backend image
         uses: docker/build-push-action@v5
         with:
-          context: ./backend
+          context: .
+          file: ./backend/Dockerfile
           push: true
           tags: ${{ steps.backend-meta.outputs.tags }}
           labels: ${{ steps.backend-meta.outputs.labels }}
@@ -190,7 +196,8 @@ jobs:
       - name: Build and push frontend image
         uses: docker/build-push-action@v5
         with:
-          context: ./frontend
+          context: .
+          file: ./frontend/Dockerfile
           push: true
           tags: ${{ steps.frontend-meta.outputs.tags }}
           labels: ${{ steps.frontend-meta.outputs.labels }}
